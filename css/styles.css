@@ -1,0 +1,930 @@
+/*--------------------------------------------------*/
+/* RESET Y ESTILOS BASE                             */
+/*--------------------------------------------------*/
+
+/* Colores compartidos por todos los componentes para mantener una paleta coherente. */
+:root {
+  --lila-claro: #e8e2ef;
+  --violeta-profundo: #57466f;
+  --blanco: #fbf8ff;
+  --negro: #211b2a;
+  --azul-degradado: #263448;
+  --violeta-degradado: #554663;
+  --lila-acento: #c3b9d5;
+  --lila-palido: #e8e2ef;
+  --lila-palido-suave: rgba(209, 201, 220, 0.24);
+  --violeta-tarjeta: rgba(71, 58, 87, 0.82);
+}
+
+/* Elimina diferencias de espaciado del navegador y aplica el cursor personalizado. */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  cursor: url("../essets/icons/Solo Leveling Tank Animated Cursor/Solo Leveling Tank Animated Cursor--cursor--SweezyCursors-small.png") 14 9, auto;
+}
+
+*:active {
+  cursor: url("../essets/icons/Solo Leveling Tank Animated Cursor/Solo Leveling Tank Animated Cursor--cursor--SweezyCursors-small.png") 14 9, auto;
+}
+
+a,
+button,
+input,
+select,
+textarea,
+[role="button"] {
+  cursor: url("../essets/icons/Solo Leveling Tank Animated Cursor/Solo Leveling Tank Animated Cursor--cursor--SweezyCursors-small.png") 14 9, auto;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  line-height: 1.6;
+  color: var(--negro);
+  background-color: var(--blanco);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* La columna flexible deja el espacio sobrante antes del pie de página. */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+/*--------------------------------------------------*/
+/* COLORES DE FONDO Y FUENTE POR PÁGINA             */
+/*--------------------------------------------------*/
+
+body.index {
+  background-color: transparent;
+  color: var(--negro);
+}
+
+body.productos,
+body.presupuesto,
+body.contacto {
+  background: linear-gradient(to bottom, var(--lila-claro), var(--blanco));
+  color: var(--negro);
+}
+
+
+
+/*--------------------------------------------------*/
+/* VIDEO DE FONDO CON EFECTO DE PULSO               */
+/*--------------------------------------------------*/
+/* El video cubre la ventana y queda detrás del contenido sin interceptar clics. */
+#video-fondo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 0.65;
+  pointer-events: none;
+
+  /* Pulso suave para dar vida al fondo */
+  animation: fondo-pulso 6s infinite ease-in-out;
+}
+
+/* Botón fijo para pausar o reanudar el video decorativo. */
+.control-fondo {
+  position: fixed;
+  right: 1rem;
+  bottom: 1.5rem;
+  z-index: 25;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--violeta-profundo);
+  border-radius: 999px;
+  background: var(--blanco);
+  color: var(--negro);
+}
+
+/* Eleva el contenido por encima del video de fondo. */
+body:has(#video-fondo) > :not(#video-fondo):not(header):not(#controlar-fondo) {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* Variación sutil de brillo para evitar un fondo estático. */
+@keyframes fondo-pulso {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.2); }
+}
+
+/*--------------------------------------------------*/
+/* NAVEGACIÓN                                       */
+/*--------------------------------------------------*/
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(90deg, var(--violeta-degradado) 0%, var(--azul-degradado) 50%, var(--violeta-degradado) 100%);
+  padding: 1rem 3rem;
+  box-shadow: 0 2px 5px rgba(139, 139, 139, 0.1);
+}
+
+.logo h1 {
+  color: var(--lila-claro);
+  font-size: 1.8rem;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+}
+
+.nav-item {
+  margin-left: 1.5rem;
+}
+
+.nav-item a {
+  color: var(--lila-claro);
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+}
+
+.nav-item a:hover {
+  background-color: var(--violeta-profundo);
+  color: var(--blanco);
+}
+
+.nav-item.active a {
+  background-color: var(--negro);
+  color: var(--lila-claro);
+  font-weight: bold;
+}
+
+/*--------------------------------------------------*/
+/* HERO SECTION                                     */
+/*--------------------------------------------------*/
+
+
+/* Título principal con efecto visual */
+.hero-titulo {
+  font-size: 3.5em; 
+  font-weight: 700;
+  color: var(--violeta-profundo);
+  margin-bottom: 0.15rem;
+  text-shadow: 0 0 10px var(--lila-claro);
+}
+
+/* Resalta el nombre de la empresa */
+.hero-titulo span {
+  color: var(--lila-acento);
+  font-weight: 800;
+}
+
+/* Párrafo de presentación con fondo suave */
+.hero-descripcion {
+  font-size: 1.1em;
+  color: var(--negro);
+  line-height: 1.6;
+  background: transparent;
+  max-width: 700px;
+  margin: auto;
+}
+
+.hero-cloud {
+  position: relative;
+  isolation: isolate;
+  z-index: 3;
+  display: block;
+  width: min(800px, 98vw);
+  aspect-ratio: 1376 / 768;
+  margin: -3rem auto 0;
+  transform: translateY(-7rem);
+  transition: transform 0.3s ease;
+}
+
+.hero-cloud:hover {
+  transform: translateY(-7.5rem);
+}
+
+.hero-video {
+  position: absolute;
+  top: 43%;
+  left: 52%;
+  width: min(62%, 400px);
+  height: min(56%, 210px);
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  -webkit-mask-image: radial-gradient(ellipse, #000 35%, transparent 72%);
+  mask-image: radial-gradient(ellipse, #000 35%, transparent 72%);
+}
+
+.hero-cloud-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.hero {
+  position: relative;
+  background: linear-gradient(rgba(36, 20, 58, 0.55), rgba(33, 21, 47, 0.22));
+  background-size: cover;
+  background-position: center;
+  height: calc(100vh - 7rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--negro);
+  text-shadow: var(--blanco) 1px 1px 4px;
+}
+
+.hero-content {
+  width: 100%;
+}
+
+.hero-divider-image {
+  position: absolute;
+  z-index: 2;
+  bottom: -3rem;
+  left: 50%;
+  width: min(500px, 75vw);
+  height: auto;
+  transform: translate(-50%, 5%);
+}
+
+.hero-content h2 {
+  width: 100%;
+  font-size: 3rem;
+  margin-bottom: 6rem;
+  text-align: center;
+  transform: translate(1.5rem, -6.5rem);
+}
+
+.hero-descripcion h3 {
+  position: relative;
+  left: -4rem;
+  z-index: 4;
+  margin-top: -8rem;
+  transform: none;
+}
+
+.hero-cloud-secondary {
+  position: relative;
+  left: -4rem;
+  z-index: 4;
+  display: block;
+  width: min(420px, 70vw);
+  height: auto;
+  margin: -10rem auto 0;
+  mix-blend-mode: multiply;
+  transition: transform 0.3s ease;
+}
+
+.hero-cloud-secondary:hover {
+  transform: translateY(-0.5rem);
+}
+
+.btn {
+  display: inline-block;
+  background-color: var(--violeta-profundo);
+  color: var(--blanco);
+  padding: 0.8rem 1.5rem;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+}
+
+.btn:hover {
+  background-color: var(--negro);
+}
+
+/*--------------------------------------------------*/
+/* SECCIONES GENERALES                              */
+/*--------------------------------------------------*/
+
+section {
+  padding: 3rem 0;
+}
+
+main > section:not(.hero) {
+  background-color: var(--lila-palido-suave);
+  transition: background-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+main > section:not(.hero):hover {
+  background-color: rgba(209, 201, 220, 0.36);
+  box-shadow: 0 0 24px rgba(85, 70, 105, 0.24);
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 3rem;
+  font-size: 2.5rem;
+  color: var(--negro);
+}
+
+/*--------------------------------------------------*/
+/* SERVICIOS – Fondo blanco limpio                  */
+/*--------------------------------------------------*/
+
+.servicios {
+  background-color: var(--lila-palido-suave);
+  padding: 5rem 3rem 3rem;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.03);
+}
+
+.servicios-grid {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.servicio {
+  min-width: 0;
+  background: var(--violeta-tarjeta);
+  color: var(--blanco);
+  padding: 3rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.servicio:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.servicio h3 {
+  margin-bottom: 1rem;
+  color: var(--blanco);
+}
+
+/* Tarjetas de novedades cargadas dinámicamente en la portada. */
+.noticias {
+  background-color: var(--lila-palido-suave);
+  padding: 3rem 2rem;
+}
+
+.noticias-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.noticia {
+  padding: 1.5rem;
+  border-radius: 8px;
+  background: var(--violeta-tarjeta);
+  color: var(--blanco);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.noticia time {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--lila-palido);
+  font-size: 0.9rem;
+}
+
+.noticia h3 {
+  margin-bottom: 0.75rem;
+}
+
+.noticia-video {
+  display: block;
+  width: 100%;
+  max-height: 320px;
+  margin: 0.75rem 0;
+  border-radius: 6px;
+  background: var(--negro);
+}
+
+/* Controles, indicadores y diapositivas del carrusel de imágenes. */
+.servicios-carousel {
+  position: relative;
+  margin: 1rem 0;
+}
+
+.servicios-carousel-slide {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.servicios-carousel-control {
+  position: absolute;
+  top: 50%;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 50%;
+  background: rgba(33, 21, 47, 0.75);
+  color: var(--blanco);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.servicios-carousel-control.prev {
+  left: 0.5rem;
+}
+
+.servicios-carousel-control.next {
+  right: 0.5rem;
+}
+
+.servicios-carousel-control:focus-visible,
+.servicios-carousel-indicator:focus-visible {
+  outline: 2px solid var(--violeta-profundo);
+  outline-offset: 3px;
+}
+
+.servicios-carousel-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+}
+
+.servicios-carousel-indicator {
+  width: 0.7rem;
+  height: 0.7rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(33, 21, 47, 0.3);
+}
+
+.servicios-carousel-indicator[aria-current="true"] {
+  background: var(--violeta-profundo);
+}
+
+.servicios:focus-within,
+.servicios:active {
+  box-shadow: 0 0 20px rgba(85, 70, 105, 0.3);
+  border: 1px solid var(--violeta-profundo);
+  transform: scale(1.02);
+}
+
+/*--------------------------------------------------*/
+/* TESTIMONIOS – Fondo blanco armonizado            */
+/*--------------------------------------------------*/
+
+.testimonios {
+  background-color: var(--lila-palido-suave);
+  padding: 4rem 2rem;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.03);
+}
+
+.testimonios-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.testimonio {
+  background: var(--violeta-tarjeta);
+  color: var(--blanco);
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+.testimonio p {
+  font-style: italic;
+  margin-bottom: 1rem;
+}
+
+/*--------------------------------------------------*/
+/* GALERÍA DE PRODUCTOS                             */
+/*--------------------------------------------------*/
+
+/* Contenedor de la galería */
+.galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 2rem;
+  padding: 40px;
+}
+
+/* Tarjeta de producto */
+.producto {
+  background: var(--violeta-tarjeta);
+  color: var(--blanco);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+  text-align: center;
+  
+}
+
+/* Efecto al pasar el mouse */
+.producto:hover {
+  transform: translateY(-5px);
+}
+
+/* Imagen del servicio con patrón decorativo */
+.producto-img {
+  display: block;
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  background-color: var(--violeta-tarjeta);
+  background-image: linear-gradient(45deg, var(--blanco) 25%, transparent 25%, transparent 75%, var(--blanco) 75%);
+  background-size: 20px 20px;
+  background-position: 0 0;
+}
+
+/* Título */
+.producto h3 {
+  padding: 1rem 1rem 0.5rem;
+  margin: 0;
+  color: var(--blanco);
+}
+
+/* Descripción */
+.producto p {
+  padding: 0 1rem 0.75rem;
+  color: var(--blanco);
+}
+
+.producto-categoria {
+  padding-top: 0.8rem;
+  color: var(--lila-palido);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.producto-precio {
+  padding-bottom: 1rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.producto-comprar {
+  margin: 0 1rem 1rem;
+  border: 1px solid var(--lila-claro);
+}
+
+/*--------------------------------------------------*/
+/* FORMULARIO DE PRESUPUESTO                        */
+/*--------------------------------------------------*/
+
+/* Texto explicativo del formulario */
+.formulario-descripcion {
+  color: var(--negro);
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-align: center;
+  text-shadow: 0 0 5px var(--blanco);
+}
+
+.form-historias {
+  max-width: 760px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.4);
+  color: var(--negro);
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 14px rgba(27, 23, 25, 0.12);
+}
+
+.presupuesto-modalidades {
+  /* Presenta en paralelo las dos formas de solicitar un libro. */
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 760px;
+  margin: 1.5rem auto;
+}
+
+.presupuesto-modalidad {
+  padding: 1.25rem;
+  border: 1px solid rgba(87, 70, 111, 0.35);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.presupuesto-modalidad h3 {
+  margin-bottom: 0.5rem;
+  color: var(--violeta-profundo);
+}
+
+.presupuesto-modalidad p {
+  margin-bottom: 1rem;
+}
+
+.libro-seleccionado {
+  /* Destaca el título que llega desde la galería. */
+  padding: 1rem;
+  border-radius: 6px;
+  background: var(--lila-claro);
+  color: var(--violeta-profundo);
+  font-weight: 700;
+}
+
+.form-section {
+  min-width: 0;
+  margin-bottom: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid rgba(87, 70, 111, 0.35);
+  border-radius: 8px;
+}
+
+/* Estilos comunes para los controles y ayudas de los distintos bloques del formulario. */
+.form-section legend {
+  padding: 0 0.5rem;
+  color: var(--violeta-profundo);
+  font-weight: 700;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+}
+
+
+.form-group input:not([type="checkbox"]):not([type="radio"]),
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid rgba(27, 23, 25, 0.35);
+  border-radius: 4px;
+  font: inherit;
+  color: var(--negro);
+  background: var(--blanco);
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.contador-historia {
+  margin-top: 0.35rem;
+  color: var(--violeta-profundo);
+  font-size: 0.9rem;
+  text-align: right;
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.autorizacion-si {
+  margin-top: 1rem;
+}
+
+.checkbox-group label {
+  display: inline;
+  margin-bottom: 0;
+  font-weight: 400;
+}
+
+.form-group label.checkbox-group {
+  display: flex;
+  font-weight: 400;
+}
+
+.checkbox-group input {
+  width: auto;
+  flex: 0 0 auto;
+}
+
+.extras-group {
+  margin-top: 1rem;
+}
+
+.extras-group legend {
+  font-weight: 700;
+}
+
+.extras-group .checkbox-group {
+  margin: 0.5rem 0;
+}
+
+/* Área que muestra el desglose y el total calculado por JavaScript. */
+.presupuesto-resumen {
+  padding: 1rem;
+  border-radius: 6px;
+  background: var(--lila-claro);
+}
+
+.presupuesto-total {
+  margin-top: 0.5rem;
+  color: var(--violeta-profundo);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.privacidad-group {
+  margin: 1rem 0;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.btn-secundario {
+  border: 1px solid var(--violeta-profundo);
+  background: var(--blanco);
+  color: var(--violeta-profundo);
+}
+
+.form-status {
+  min-height: 1.5em;
+  margin-top: 0.75rem;
+}
+
+
+/*--------------------------------------------------*/
+/* CONTACTO – Información y mapa                    */
+/*--------------------------------------------------*/
+
+.contacto-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.contacto-info h3,
+.mapa h3 {
+  margin-bottom: 1rem;
+  color: var(--negro);
+}
+
+.contacto-info p {
+  margin-bottom: 1rem;
+}
+
+#mapa-dinamico {
+  /* Reserva espacio incluso antes de que Leaflet dibuje el mapa. */
+  width: 100%;
+  min-height: 360px;
+  margin: 1rem 0;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.mapa .btn {
+  border: 0;
+}
+
+
+/*--------------------------------------------------*/
+/*            FOOTER – Pie de página                */
+/*--------------------------------------------------*/
+
+footer {
+  background: linear-gradient(90deg, var(--violeta-degradado) 0%, var(--azul-degradado) 50%, var(--violeta-degradado) 100%);
+  color: var(--lila-claro);
+  padding: 1.5rem 0 0;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem 1rem;
+}
+
+.footer-section h3 {
+  margin-bottom: 0rem;
+  color: var(--lila-claro);
+}
+
+.footer-section a {
+  color: var(--lila-claro);
+  text-decoration: none;
+}
+
+.footer-section a:hover {
+  text-decoration: underline;
+}
+
+.social-icons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.social-icons img {
+  width: 32px;
+  height: 32px;
+  transition: transform 0.3s;
+}
+
+.social-icon-unavailable {
+  display: flex;
+  opacity: 0.55;
+}
+
+.social-icons a img:hover {
+  transform: scale(1.1);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding: 1rem 0;
+  border-top: 1px solid var(--lila-claro);
+  font-size: 0.9rem;
+}
+
+/*--------------------------------------------------*/
+/* RESPONSIVE – Adaptación para móviles             */
+/*--------------------------------------------------*/
+
+@media (max-width: 768px) {
+  /* En pantallas pequeñas, apila la navegación, columnas y opciones del presupuesto. */
+  .hero {
+    height: calc(100vh - 14rem);
+  }
+
+  .navbar {
+    flex-direction: column;
+    padding: 1rem;
+  }
+
+  .nav-menu {
+    margin-top: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .nav-item {
+    margin: 0.5rem;
+  }
+
+  .hero-content h2 {
+    font-size: 2rem;
+  }
+
+  .contacto-content {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .servicios-grid,
+  .testimonios-grid,
+  .galeria-grid,
+  .noticias-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-historias {
+    padding: 1rem;
+  }
+
+  .presupuesto-modalidades {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1000px) {
+  /* Usa dos columnas de testimonios en tabletas. */
+  .testimonios-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

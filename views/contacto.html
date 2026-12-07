@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Metadatos de la página y hojas de estilos generales y de Leaflet. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contacta con HISTORIAS para compartir una vivencia o una historia personal.">
+    <title>Contacto | HISTORIAS</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body class="contacto" data-site-root="../">
+    <!-- Fondo decorativo compartido con las demás páginas. -->
+    <video autoplay muted loop playsinline id="video-fondo" aria-hidden="true">
+        <source src="../essets/videos/video4.mp4" type="video/mp4">
+    </video>
+    <button id="controlar-fondo" class="control-fondo" type="button" aria-label="Pausar video de fondo">Pausar fondo</button>
+
+    <!-- Navegación principal; el script destaca automáticamente la página actual. -->
+    <header>
+        <nav class="navbar" aria-label="Navegación principal">
+            <div class="logo"><h1>HISTORIAS</h1></div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="../index.html">Inicio</a></li>
+                <li class="nav-item"><a href="galeria.html">Galería</a></li>
+                <li class="nav-item"><a href="presupuesto.html">Presupuesto</a></li>
+                <li class="nav-item active"><a href="contacto.html" aria-current="page">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+    <!-- Datos de contacto junto al mapa interactivo y el cálculo de ruta opcional. -->
+    <main>
+        <section class="contacto">
+            <div class="container">
+                <h2 class="hero-titulo"><span>Contacto</span></h2>
+                <div class="contacto-content">
+                    <div class="contacto-info">
+                        <h3>HISTORIAS DE LA VIDA</h3>
+                        <p>¿Quieres compartir una vivencia, un recuerdo o una historia que te marcó? Escríbenos.</p>
+                        <p><strong>Ubicación:</strong> Barcelona (punto de referencia aproximado)</p>
+                        <p><strong>Email:</strong> <a href="mailto:historias.de.la.vida.pagina.web@gmail.com">historias.de.la.vida.pagina.web@gmail.com</a></p>
+                        <p><strong>Participa:</strong> Envíanos tu historia o consulta por correo electrónico.</p>
+                    </div>
+                    <div class="mapa">
+                        <h3>Cómo llegar</h3>
+                        <p>El marcador señala el centro de Barcelona como referencia; no representa una dirección exacta.</p>
+                        <div id="mapa-dinamico" role="application" aria-label="Mapa interactivo de Barcelona"></div>
+                        <button id="calcular-ruta" class="btn" type="button">Calcular ruta desde mi ubicación</button>
+                        <p id="mapa-status" class="form-status" role="status" aria-live="polite">
+                            Al calcular la ruta, tu navegador pedirá permiso para compartir tu ubicación con el servicio público de rutas OSRM.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Información de ubicación, redes sociales y aviso legal. -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Dirección</h3>
+                <p>Barcelona</p>
+            </div>
+            <div class="footer-section">
+                <h3>Síguenos</h3>
+                <div class="social-icons">
+                    <span class="social-icon-unavailable" title="Perfil de Facebook no proporcionado"><img src="../essets/icons/facebook.png" width="30" height="30" alt="Facebook (sin perfil disponible)"></span>
+                    <span class="social-icon-unavailable" title="Perfil de X no proporcionado"><img src="../essets/icons/twitter.png" width="30" height="30" alt="X (sin perfil disponible)"></span>
+                    <a href="https://www.instagram.com/historiasdlvida/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de HISTORIAS"><img src="../essets/icons/instagram.png" width="30" height="30" alt=""></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <p>Aviso legal | Política de privacidad</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy;2026 HISTORIAS. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+    <!-- Leaflet crea el mapa; el script del sitio añade los marcadores y la ruta. -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="../js/script.js"></script>
+</body>
+</html>

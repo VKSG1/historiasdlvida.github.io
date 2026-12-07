@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Configura el idioma, la adaptación a móviles, la descripción y los estilos de la portada. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Historias de vida, amor, amistad y superación convertidas en libros.">
+    <title>HISTORIAS | De La Vida</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<!-- data-site-root indica a script.js que los recursos parten de la raíz del sitio. -->
+<body class="index" data-site-root="">  
+    <!-- Video ambiental a pantalla completa; el control siguiente permite pausarlo o reanudarlo. -->
+    <video autoplay muted loop playsinline id="video-fondo">
+        <source src="essets/videos/Fondo-Animado.mp4" type="video/mp4">
+    
+    </video>
+    <button id="controlar-fondo" class="control-fondo" type="button" aria-label="Pausar video de fondo">Pausar fondo</button>
+
+    <!-- Encabezado y enlaces a las cuatro secciones principales del sitio. -->
+    <header>
+        <nav class="navbar" aria-label="Navegación principal">
+            <div class="logo">
+                <h1>HISTORIAS</h1>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item active"><a href="index.html" aria-current="page">Inicio</a></li>
+                <li class="nav-item"><a href="views/galeria.html">Galería</a></li>
+                <li class="nav-item"><a href="views/presupuesto.html">Presupuesto</a></li>
+                <li class="nav-item"><a href="views/contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Contenido central de la página de inicio. -->
+    <main> 
+        <!-- Presentación de la marca con videos e imágenes decorativas. -->
+        <section class="hero" aria-labelledby="inicio-titulo">
+            <div class="hero-content">
+                <h2 class="hero-titulo" id="inicio-titulo">HISTORIAS <span>De La Vida</span></h2>
+                <div class="hero-descripcion">
+                    <div class="hero-cloud">
+                        <!-- Video decorativo enmarcado por la imagen de una nube. -->
+                        <video class="hero-video" autoplay muted loop preload="auto" playsinline aria-label="Video decorativo dentro de una nube de pensamiento">
+                            <source src="essets/videos/video-index-parte-superior.mp4" type="video/mp4">
+                        </video>
+                        <img class="hero-cloud-frame" src="essets/images/pensamiento-nube.png" alt="" aria-hidden="true">
+                    </div>
+                    <h3>Cada relato importa</h3>
+                    <img class="hero-cloud-secondary" src="essets/images/pensamiento-nube-2.png" alt="" aria-hidden="true">
+                    <img class="hero-divider-image" src="essets/images/fondo-sobrelibros.png" alt="Joven descansando sobre unos libros" width="500" height="279">
+                   
+                </div>
+            </div>
+        </section>
+        <!-- Tres tarjetas temáticas; cada carrusel permite recorrer imágenes con botones o indicadores. -->
+        <section class="servicios" aria-labelledby="colecciones-titulo">
+            <div class="container">
+                <h2 id="colecciones-titulo">Un espacio para compartir historias</h2>
+                <div class="servicios-grid">
+                    <!-- Categoría de vivencias reales y su carrusel de imágenes. -->
+                    <article class="servicio">
+                        <h3>Vivencias reales</h3>
+                        <section class="servicios-carousel" aria-roledescription="carrusel" aria-label="Inspiración de relatos de vida" aria-live="polite">
+                            <div class="servicios-carousel-slides">
+                                <!-- La primera diapositiva está visible; las demás se muestran al cambiar de imagen. -->
+                                <img class="servicios-carousel-slide" src="essets/images/portada1-1.jpg" alt="Ilustración sobre relatos de vida">
+                                <img class="servicios-carousel-slide" src="essets/images/portada7.jpg" alt="Nube de pensamiento" hidden>
+                                <img class="servicios-carousel-slide" src="essets/images/portada8.jpg" alt="Recuerdos de amistad" hidden>
+                            </div>
+                            <!-- Botones anterior/siguiente y puntos para seleccionar una diapositiva concreta. -->
+                            <button class="servicios-carousel-control prev" type="button" data-direction="-1" aria-label="Ver imagen anterior">‹</button>
+                            <button class="servicios-carousel-control next" type="button" data-direction="1" aria-label="Ver imagen siguiente">›</button>
+                            <div class="servicios-carousel-indicators" role="group" aria-label="Seleccionar imagen">
+                                <button class="servicios-carousel-indicator" type="button" data-slide-index="0" aria-label="Mostrar imagen 1" aria-current="true"></button>
+                                <button class="servicios-carousel-indicator" type="button" data-slide-index="1" aria-label="Mostrar imagen 2"></button>
+                                <button class="servicios-carousel-indicator" type="button" data-slide-index="2" aria-label="Mostrar imagen 3"></button>
+                            </div>
+                        </section>
+                        <p>Relatos personales sobre momentos que nos marcaron y nos ayudaron a crecer.</p>
+                    </article>
+                    <!-- Categoría de historias sobre relaciones de amor y amistad. -->
+                    <article class="servicio">
+                        <h3>Amor y amistad</h3>
+                        <section class="servicios-carousel" aria-roledescription="carrusel" aria-label="Inspiración de relatos de vida" aria-live="polite">
+                            <div class="servicios-carousel-slides">
+                                <img class="servicios-carousel-slide" src="essets/images/portada9.jpg" alt="Ilustración sobre relatos de vida">
+                                <img class="servicios-carousel-slide" src="essets/images/portada10.jpg" alt="Nube de pensamiento" hidden>
+                                <img class="servicios-carousel-slide" src="essets/images/portada14.jpg" alt="Recuerdos de amistad" hidden>
+                            </div>
+                            <button class="servicios-carousel-control prev" type="button" data-direction="-1" aria-label="Ver imagen anterior">‹</button>
+                            <button class="servicios-carousel-control next" type="button" data-direction="1" aria-label="Ver imagen siguiente">›</button>
+                            <div class="servicios-carousel-indicators" role="group" aria-label="Seleccionar imagen">
+                                <button class="servicios-carousel-indicator" type="button" data-slide-index="0" aria-label="Mostrar imagen 1" aria-current="true"></button>
+                                <button class="servicios-carousel-indicator" type="button" data-slide-index="1" aria-label="Mostrar imagen 2"></button>
+                                <button class="servicios-carousel-indicator" type="button" data-slide-index="2" aria-label="Mostrar imagen 3"></button>
+                            </div>
+                        </section>
+                        <p>Encuentros, vínculos y recuerdos de las personas que dejaron huella en nuestras vidas.</p>
+                    </article>
+                    <!-- Categoría de relatos de misterio y terror. -->
+                    <article class="servicio">
+                        <h3>Misterio y terror</h3>
+                        <section class="servicios-carousel" aria-roledescription="carrusel" aria-label="Inspiración de relatos de vida" aria-live="polite">
+                            <div class="servicios-carousel-slides">
+                                <img class="servicios-carousel-slide" src="essets/images/portada11.jpg" alt="Ilustración sobre relatos de vida">
+                                <img class="servicios-carousel-slide" src="essets/images/portada12.jpg" alt="Nube de pensamiento" hidden>
+                                <img class="servicios-carousel-slide" src="essets/images/portada13.jpg" alt="Recuerdos de amistad" hidden>
+                            </div>
+                            <button class="servicios-carousel-control prev" type="button" data-direction="-1" aria-label="Ver imagen anterior">‹</button>
+                            <button class="servicios-carousel-control next" type="button" data-direction="1" aria-label="Ver imagen siguiente">›</button>
+                            <div class="servicios-carousel-indicators" role="group" aria-label="Seleccionar imagen">
+                                <button class="servicios-carousel-indicator" type="button" data-slide-index="0" aria-label="Mostrar imagen 1" aria-current="true"></button>
+                                <button class="servicios-carousel-indicator" type="button" data-slide-index="1" aria-label="Mostrar imagen 2"></button>
+                                <button class="servicios-carousel-indicator" type="button" data-slide-index="2" aria-label="Mostrar imagen 3"></button>
+                            </div>
+                        </section>
+                        <p>Experiencias inquietantes, sucesos inexplicables y relatos que ponen la piel de gallina.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cuadrícula de categorías con una imagen y una descripción breve por tema. -->
+        <section class="testimonios" aria-labelledby="cuidados-titulo">
+            <div class="container">
+                <h2 id="cuidados-titulo">Historias por categoría</h2>
+                <div class="testimonios-grid">
+                    <!-- Tarjetas informativas de amor, amistad, terror y desamor. -->
+                    <article class="testimonio">
+                        <div class="testimonio-img">
+                            <img src="essets/images/IMG-CUIDADOS1.png" alt="Ilustración sobre historias de amor" width="50" height="50">
+                        </div>
+                        <h3>Amor</h3>
+                        <p>Historias de encuentros, cariño y momentos que cambiaron nuestra forma de querer.</p>
+                    </article>
+                    <article class="testimonio">
+                        <div class="testimonio-img">
+                            <img src="essets/images/amigos.png" alt="Ilustración de amistad" width="50" height="50">
+                        </div>
+                        <h3>Amistad</h3>
+                        <p>Vivencias compartidas con esas personas que estuvieron a nuestro lado en los momentos importantes.</p>
+                    </article>
+                    <article class="testimonio">
+                         <div class="testimonio-img">
+                            <img src="essets/images/terror.png" alt="Ilustración de misterio y terror" width="50" height="50">
+                        </div>
+                        <h3>Terror</h3>
+                        <p>Sucesos extraños, noches inquietantes y experiencias que todavía no tienen explicación.</p>
+                    </article>
+                    <article class="testimonio">
+                        <div class="testimonio-img">
+                            <img src="essets/images/corazon2-roto.png" alt="Corazón roto, símbolo del desamor" width="50" height="50">
+                        </div>
+                        <h3>Desamor</h3>
+                        <p>Despedidas, corazones rotos y el camino para sanar y volver a empezar.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contenedor vacío inicial que JavaScript completa con las novedades del JSON. -->
+        <section class="noticias" aria-labelledby="noticias-titulo">
+            <div class="container">
+                <h2 id="noticias-titulo">Noticias</h2>
+                <!-- Las novedades se cargan mediante AJAX desde data/noticias.json. -->
+                <div id="noticias-dinamicas" class="noticias-grid" aria-live="polite">
+                    <p>Cargando novedades...</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pie con ubicación, redes sociales y textos legales. -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Dirección</h3>
+                <p>Barcelona</p>
+            </div>
+            <div class="footer-section">
+                <h3>Síguenos</h3>
+                <!-- Las redes sin perfil disponible son informativas; Instagram sí es un enlace. -->
+                <div class="social-icons">
+                    <span class="social-icon-unavailable" title="Perfil de Facebook no proporcionado"><img src="essets/icons/facebook.png" width="30" height="30" alt="Facebook (sin perfil disponible)"></span>
+                    <span class="social-icon-unavailable" title="Perfil de X no proporcionado"><img src="essets/icons/twitter.png" width="30" height="30" alt="X (sin perfil disponible)"></span>
+                    <a href="https://www.instagram.com/historiasdlvida/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de HISTORIAS"><img src="essets/icons/instagram.png" width="30" height="30" alt=""></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <p>Aviso legal | Política de privacidad</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy;2026 HISTORIAS. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Activa los carruseles, la navegación y la carga dinámica de noticias. -->
+    <script src="js/script.js"></script>
+</body>
+</html>

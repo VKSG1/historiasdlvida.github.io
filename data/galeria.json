@@ -1,0 +1,50 @@
+[
+  {
+    "titulo": "Recuerdos que nos acompañan",
+    "categoria": "Vida y memoria",
+    "imagen": "essets/images/portada2.jpg",
+    "texto": "Una colección de historias reales sobre recuerdos, cambios y momentos que permanecen con nosotros.",
+    "formato": "Libro con tapa blanda",
+    "precio": 14.95
+  },
+  {
+    "titulo": "Amistades que dejan huella",
+    "categoria": "Amistad",
+    "imagen": "essets/images/portada5.jpg",
+    "texto": "Relatos sobre encuentros, apoyo mutuo y las personas que hicieron de nosotros quienes somos.",
+    "formato": "Libro con tapa blanda",
+    "precio": 16.50
+  },
+  {
+    "titulo": "Amor, despedida y renacer",
+    "categoria": "Amor y desamor",
+    "imagen": "essets/images/portada1.jpg",
+    "texto": "Testimonios de cariño, pérdida y superación reunidos en una selección emotiva y cercana.",
+    "formato": "Libro con tapa dura",
+    "precio": 17.95
+  },
+  {
+    "titulo": "Familia, raíces y legado",
+    "categoria": "Alegría y nostalgia",
+    "imagen": "essets/images/portada3.jpg",
+    "texto": "Historias que exploran la importancia de la familia, la herencia y los recuerdos que nos definen.",
+    "formato": "Libro con tapa blanda",
+    "precio": 19.60
+  },
+  {
+    "titulo": "Conocidos y desconocidos",
+    "categoria": "Caras vemos y corazones no sabemos",
+    "imagen": "essets/images/portada6.jpg",
+    "texto": "Relatos de encuentros inesperados, amistades fugaces y las conexiones que nos sorprenden en la vida cotidiana.",
+    "formato": "Libro con tapa blanda",
+    "precio": 17.80
+  },
+  {
+    "titulo": "Relatos bajo la luna",
+    "categoria": "Lo que el corazón no entiende",
+    "imagen": "essets/images/portada4.jpg",
+    "texto": "Relatos que se esconden en la noche, entre susurros y secretos, explorando emociones y experiencias que nos marcan.",
+    "formato": "Libro con tapa blanda",
+    "precio": 20.00
+  }
+]

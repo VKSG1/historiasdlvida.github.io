@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Metadatos de accesibilidad y estilos comunes del sitio. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calcula y solicita un presupuesto personalizado para servicios editoriales.">
+    <title>Presupuesto | HISTORIAS</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="presupuesto" data-site-root="../">
+    <!-- Video ambiental controlable para respetar las preferencias del usuario. -->
+    <video autoplay muted loop playsinline id="video-fondo" aria-hidden="true">
+        <source src="../essets/videos/video6.mp4" type="video/mp4">
+    </video>
+    <button id="controlar-fondo" class="control-fondo" type="button" aria-label="Pausar video de fondo">Pausar fondo</button>
+
+    <!-- Navegación principal de las páginas internas. -->
+    <header>
+        <nav class="navbar" aria-label="Navegación principal">
+            <div class="logo"><h1>HISTORIAS</h1></div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="../index.html">Inicio</a></li>
+                <li class="nav-item"><a href="galeria.html">Galería</a></li>
+                <li class="nav-item active"><a href="presupuesto.html" aria-current="page">Presupuesto</a></li>
+                <li class="nav-item"><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+    <!-- Presupuesto para dos casos: un título del catálogo o un libro personalizado. -->
+    <main>
+        <section class="presupuesto">
+            <div class="container">
+                <h2 class="hero-titulo"><span>Solicita un presupuesto</span></h2>
+                <p class="formulario-descripcion">Elige cómo quieres solicitar tu libro: puedes pedir uno de la galería o crear uno a partir de tu propia historia.</p>
+
+                <!-- La galería envía el título elegido; el enlace personalizado abre el formulario completo. -->
+                <div class="presupuesto-modalidades">
+                    <div class="presupuesto-modalidad">
+                        <h3>Libro de la galería</h3>
+                        <p>Elige un libro ya creado. No tendrás que rellenar los datos de tu historia.</p>
+                        <a class="btn" href="galeria.html">Elegir un libro</a>
+                    </div>
+                    <div class="presupuesto-modalidad">
+                        <h3>Libro personalizado</h3>
+                        <p>Comparte tu vivencia y completa los detalles para crear un libro a tu medida.</p>
+                        <a class="btn" href="presupuesto.html">Crear un libro personalizado</a>
+                    </div>
+                </div>
+
+                <!-- novalidate permite mostrar mensajes propios de validación desde JavaScript. -->
+                <form id="form-presupuesto" class="form-historias" novalidate>
+                    <input type="hidden" id="libro-solicitado" name="libro-solicitado" value="">
+                    <p id="libro-seleccionado" class="libro-seleccionado" role="status" aria-live="polite" hidden></p>
+                    <!-- Información necesaria en cualquiera de las dos modalidades. -->
+                    <fieldset class="form-section">
+                        <legend>Datos de contacto</legend>
+                        <div class="form-group">
+                            <label for="nombre">Nombre:</label>
+                            <input type="text" id="nombre" name="nombre" maxlength="15" pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]+" autocomplete="given-name" required>
+                            <small>Máximo 15 letras.</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="apellidos">Apellidos:</label>
+                            <input type="text" id="apellidos" name="apellidos" maxlength="40" pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]+" autocomplete="family-name" required>
+                            <small>Máximo 40 letras.</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="telefono">Teléfono de contacto:</label>
+                            <input type="tel" id="telefono" name="telefono" maxlength="9" pattern="[0-9]{9}" inputmode="numeric" autocomplete="tel" required>
+                            <small>Introduce 9 dígitos, sin espacios.</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Correo electrónico:</label>
+                            <input type="email" id="email" name="email" required autocomplete="email">
+                        </div>
+                    </fieldset>
+
+                    <!-- Solo se completa al encargar un libro personalizado, no al elegir uno del catálogo. -->
+                    <fieldset class="form-section" id="seccion-historia">
+                        <legend>Personaliza el libro con tu historia</legend>
+                        <div class="form-group">
+                            <label for="titulo-historia">Título de la historia:</label>
+                            <input type="text" id="titulo-historia" name="titulo-historia" maxlength="120" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="categoria-historia">Tipo de vivencia:</label>
+                            <select id="categoria-historia" name="categoria-historia" required>
+                                <option value="">Selecciona una categoría</option>
+                                <option value="Vida y memoria">Vida y memoria</option>
+                                <option value="Amistad">Amistad</option>
+                                <option value="Amor y desamor">Amor y desamor</option>
+                                <option value="Superación personal">Superación personal</option>
+                                <option value="Misterio y terror">Misterio y terror</option>
+                                <option value="Otra vivencia">Otra vivencia</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="historia">Relato que quieres plasmar en el libro:</label>
+                            <textarea id="historia" name="historia" rows="10" minlength="50" maxlength="5000" required placeholder="Cuenta tu experiencia con calma: quién participa, qué ocurrió, cuándo sucedió y qué significado tuvo para ti."></textarea>
+                            <small>Mínimo 50 caracteres y máximo 5.000 caracteres.</small>
+                            <div class="contador-historia"><span id="contador-caracteres">0</span>/5000 caracteres</div>
+                        </div>
+                    </fieldset>
+
+                    <!-- La autorización aplica a la historia personal que se envía para publicar. -->
+                    <fieldset class="form-section" id="seccion-autorizacion">
+                        <legend>Autorización de publicación</legend>
+                        <p>Indica si autorizas que tu historia se publique en la página web.</p>
+                        <div class="form-group checkbox-group autorizacion-si">
+                            <input type="radio" id="autoriza-publicacion-si" name="autoriza-publicacion" value="si" required>
+                            <label for="autoriza-publicacion-si">Sí, autorizo la publicación de mi historia.</label>
+                        </div>
+                        <div class="form-group checkbox-group">
+                            <input type="radio" id="autoriza-publicacion-no" name="autoriza-publicacion" value="no" required>
+                            <label for="autoriza-publicacion-no">No, no autorizo que mi historia se publique.</label>
+                        </div>
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="publicar-anonimo" name="publicar-anonimo" disabled>
+                            <label for="publicar-anonimo">Si se publica, quiero que aparezca de forma anónima, sin mi nombre.</label>
+                        </div>
+                    </fieldset>
+
+                    <!-- Formato, plazo y extras determinan el cálculo mostrado al usuario. -->
+                    <fieldset class="form-section">
+                        <legend>Opciones del presupuesto</legend>
+                        <div class="form-group">
+                            <label for="producto">Formato del libro:</label>
+                            <select id="producto" name="producto" required>
+                                <option value="" data-precio="0">Selecciona un formato</option>
+                                <option value="Libro digital" data-precio="15">Libro digital - 15 €</option>
+                                <option value="Libro con tapa blanda" data-precio="25">Libro con tapa blanda - 25 €</option>
+                                <option value="Libro con tapa dura" data-precio="38">Libro con tapa dura - 38 €</option>
+                                <option value="Colección premium" data-precio="55">Colección premium - 55 €</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="plazo">Plazo de entrega (meses):</label>
+                            <input type="number" id="plazo" name="plazo" min="1" max="24" step="1" value="1" required>
+                            <small>Cuanto antes solicites la publicación mayor será el precio. Descuentos: 4-6 meses 5 %, 7-12 meses 10 %, más de 12 meses 15 %.</small>
+                        </div>
+                        <fieldset class="extras-group">
+                            <legend>Extras</legend>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="extra-prioridad" name="extra" value="Portada personalizada" data-precio="18">
+                                <label for="extra-prioridad">Portada personalizada (+18 €)</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="extra-revision" name="extra" value="Dedicatoria" data-precio="8">
+                                <label for="extra-revision">Dedicatoria impresa (+8 €)</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="extra-redes" name="extra" value="Envio a domicilio" data-precio="12">
+                                <label for="extra-redes">Envío a domicilio (+12 €)</label>
+                            </div>
+                        </fieldset>
+                        <div class="presupuesto-resumen" aria-live="polite">
+                            <p id="presupuesto-detalle">Selecciona un producto para calcular el presupuesto.</p>
+                            <p class="presupuesto-total">Presupuesto final: <output id="presupuesto-total" for="producto plazo extra-prioridad extra-revision extra-redes">0,00 €</output></p>
+                        </div>
+                    </fieldset>
+
+                    <!-- El consentimiento de privacidad se requiere para ambas modalidades. -->
+                    <div class="form-group checkbox-group privacidad-group">
+                        <input type="checkbox" id="privacidad" name="privacidad" required>
+                        <label for="privacidad">Acepto la política de privacidad y el uso de mis datos para responder a este mensaje.</label>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn">Enviar presupuesto</button>
+                        <button type="reset" class="btn btn-secundario">Limpiar</button>
+                    </div>
+                    <p id="form-presupuesto-status" class="form-status" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de página compartido con las demás vistas. -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Dirección</h3>
+                <p>Barcelona</p>
+            </div>
+            <div class="footer-section">
+                <h3>Síguenos</h3>
+                <div class="social-icons">
+                    <span class="social-icon-unavailable" title="Perfil de Facebook no proporcionado"><img src="../essets/icons/facebook.png" width="30" height="30" alt="Facebook (sin perfil disponible)"></span>
+                    <span class="social-icon-unavailable" title="Perfil de X no proporcionado"><img src="../essets/icons/twitter.png" width="30" height="30" alt="X (sin perfil disponible)"></span>
+                    <a href="https://www.instagram.com/historiasdlvida/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de HISTORIAS"><img src="../essets/icons/instagram.png" width="30" height="30" alt=""></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <p>Aviso legal | Política de privacidad</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy;2026 HISTORIAS. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+    <!-- Gestiona la selección desde la galería, el cálculo y la validación del presupuesto. -->
+    <script src="../js/script.js"></script>
+</body>
+</html>

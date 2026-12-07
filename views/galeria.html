@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Metadatos de la página y estilos compartidos con el resto del sitio. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Catálogo de libros creados a partir de historias reales y relatos de vida.">
+    <title>Libros | HISTORIAS</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="productos" data-site-root="../">
+    <!-- Video decorativo de fondo con controles disponibles para el usuario. -->
+    <video autoplay muted loop playsinline id="video-fondo" aria-hidden="true">
+        <source src="../essets/videos/video-ejemplo.mp4" type="video/mp4">
+    </video>
+    <button id="controlar-fondo" class="control-fondo" type="button" aria-label="Pausar video de fondo">Pausar fondo</button>
+
+    <!-- Navegación principal a las secciones del sitio. -->
+    <header>
+        <nav class="navbar" aria-label="Navegación principal">
+            <div class="logo"><h1>HISTORIAS</h1></div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="../index.html">Inicio</a></li>
+                <li class="nav-item active"><a href="galeria.html" aria-current="page">Galería</a></li>
+                <li class="nav-item"><a href="presupuesto.html">Presupuesto</a></li>
+                <li class="nav-item"><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+    <!-- El catálogo se inserta en el contenedor tras leer data/galeria.json. -->
+    <main>
+        <section class="galeria">
+            <div class="container">
+                <h2 class="hero-titulo">Libros de <span>historias</span></h2>
+                <p class="formulario-descripcion">Descubre relatos de amor, amistad y superación convertidos en libros. Solicita el ejemplar que más te inspire.</p>
+                <!-- Las tarjetas y sus precios se generan desde data/galeria.json mediante AJAX. -->
+                <div id="galeria-dinamica" class="galeria-grid" aria-live="polite">
+                    <p>Cargando galería...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de página compartido con las demás vistas. -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Dirección</h3>
+                <p>Barcelona</p>
+            </div>
+            <div class="footer-section">
+                <h3>Síguenos</h3>
+                <div class="social-icons">
+                    <span class="social-icon-unavailable" title="Perfil de Facebook no proporcionado"><img src="../essets/icons/facebook.png" width="30" height="30" alt="Facebook (sin perfil disponible)"></span>
+                    <span class="social-icon-unavailable" title="Perfil de X no proporcionado"><img src="../essets/icons/twitter.png" width="30" height="30" alt="X (sin perfil disponible)"></span>
+                    <a href="https://www.instagram.com/historiasdlvida/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de HISTORIAS"><img src="../essets/icons/instagram.png" width="30" height="30" alt=""></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <p>Aviso legal | Política de privacidad</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy;2026 HISTORIAS. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+    <!-- Carga las fichas del catálogo y prepara los enlaces de solicitud. -->
+    <script src="../js/script.js"></script>
+</body>
+</html>
