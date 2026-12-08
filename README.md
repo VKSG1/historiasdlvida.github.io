@@ -2,6 +2,9 @@ HISTORIAS - De La Vida
 
 Sitio web responsive orientado a compartir historias reales de amor, amistad, superación, memoria y terror, así como a solicitar libros personalizados o elegir títulos de la galería.
 
+Dirección del repositorio: https://github.com/VKSG1/historiasdlvida.github.io
+Dirección del hosting: https://vksg1.github.io/historiasdlvida.github.io/
+
 ## Contenido del sitio
 
 - **Inicio:** presentación de HISTORIAS, carruseles de imágenes por categoría, accesos temáticos y listado de noticias.
